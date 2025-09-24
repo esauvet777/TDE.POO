@@ -1,0 +1,84 @@
+using System;
+using System.Collections.Generic;
+
+namespace BibliotecaSimples
+{
+    // Classe que representa um livro
+    public class Livro
+    {
+        private string titulo;
+        private string autor;
+        private int ano;
+
+        // Construtor
+        public Livro(string titulo, string autor, int ano)
+        {
+            this.titulo = titulo;
+            this.autor = autor;
+            this.ano = ano;
+        }
+
+        // Getters (só leitura, não dá pra alterar depois)
+        public string GetTitulo() => titulo;
+        public string GetAutor() => autor;
+        public int GetAno() => ano;
+
+        // Mostrar dados do livro
+        public void Mostrar()
+        {
+            Console.WriteLine($"{titulo} - {autor} ({ano})");
+        }
+    }
+
+    // Classe que representa a biblioteca
+    public class Biblioteca
+    {
+        private List<Livro> livros;
+
+        public Biblioteca()
+        {
+            livros = new List<Livro>();
+        }
+
+        public void Adicionar(Livro l)
+        {
+            livros.Add(l);
+            Console.WriteLine("Livro cadastrado!");
+        }
+
+        public void Listar()
+        {
+            Console.WriteLine("\n--- LIVROS CADASTRADOS ---");
+            if (livros.Count == 0)
+            {
+                Console.WriteLine("Nenhum livro encontrado.");
+                return;
+            }
+
+            foreach (var l in livros)
+            {
+                l.Mostrar();
+            }
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Biblioteca b = new Biblioteca();
+
+            // Criando livros manualmente
+            Livro l1 = new Livro("1984", "George Orwell", 1949);
+            Livro l2 = new Livro("Capitães da Areia", "Jorge Amado", 1937);
+
+            b.Adicionar(l1);
+            b.Adicionar(l2);
+
+            // Listando
+            b.Listar();
+
+            Console.ReadLine();
+        }
+    }
+}
